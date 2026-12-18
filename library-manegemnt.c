@@ -32,7 +32,9 @@ int main()
     int bfound = 0;
     int tempid;
     int matching = 0;
-    int tempquantity;
+    int tempquantity = 0;
+    int serchoice;
+    char serc[32];
 
     struct issued std[100];
     struct book book[100];
@@ -81,20 +83,25 @@ int main()
                 book[added].id = tempid;
                 added++;
                 printf("Enter book name: ");
-            scanf(" %31[^\n]", books[added - 1].name);
+                scanf(" %31[^\n]", books[added - 1].name);
 
-            printf("Enter author name: ");
-            scanf(" %31[^\n]", books[added - 1].author);
+                printf("Enter author name: ");
+                scanf(" %31[^\n]", books[added - 1].author);
 
-            printf("Enter total quantity: ");
-            scanf("%d", &books[added - 1].totalcopies);
+                printf("Enter total quantity: ");
+                scanf("%d", &tempquantity);
+                while (tempquantity <= 0)
+                {
+                    printf("Enter Vaild Book Quantity\n");
+                    printf("Enter Book Quantity\n");
+                    scanf("%d", &tempquantity);
+                }
 
-            books[added - 1].availablecopies = books[added - 1].totalcopies;
+                books[added - 1].availablecopies = tempquantity;
 
-            printf("Book added successfully!\n");
-
+                printf("Book added successfully!\n");
             }
-            
+
             break;
 
         case 2:
@@ -127,29 +134,110 @@ int main()
             break;
         case 4:
 
-            printf("Enter book ID to search: ");
-            scanf("%d", &ser);
+            printf("Please select how you want search the book \n 1. Search by ID \n 2.Search by name\n3. search by author\n 4. Back\n");
+            scanf("%d", &serchoice);
 
-            found = 0;
-
-            for (int i = 0; i < added; i++)
+            do
             {
-                if (books[i].id == ser)
+                switch (serchoice)
                 {
-                    printf("\nBook found!\n");
-                    printf("Name: %s\n", book[i].name);
-                    printf("Author: %s\n", book[i].author);
-                    printf("Available copies: %d\n", book[i].availablecopies);
+                case 1:
+                    printf("Enter book ID to search: ");
+                    scanf("%d", &ser);
 
-                    found = 1;
+                    found = 0;
+                    bfound = 0;
+
+                    for (int i = 0; i < added; i++)
+                    {
+                        if (books[i].id == ser)
+                        {
+                            printf("\nBook found!\n");
+                            printf("Name: %s\n", book[i].name);
+                            printf("Author: %s\n", book[i].author);
+                            printf("Available copies: %d\n", book[i].availablecopies);
+
+                            found = 1;
+                            break;
+                        }
+                    }
+
+                    if (found == 0)
+                    {
+                        printf("Book not found!\n");
+                        break;
+                    }
+                    serchoice = 4;
+                    break;
+
+                case 2:
+                    printf("Enter the name of the book\n");
+                    scanf("%s", serc);
+                    bfound = 1;
+
+                    found = 0;
+                    for (int i = 0; i < added; i++)
+                    {
+                        bfound = (strcmp(serc, book[i].name));
+
+                        if (bfound == 0)
+                        {
+                            printf("\nBook found!\n");
+                            printf("Name: %s\n", book[i].name);
+                            printf("Author: %s\n", book[i].author);
+                            printf("Available copies: %d\n", book[i].availablecopies);
+
+                            found = 1;
+                            break;
+                        }
+                        if (bfound == 1)
+                        {
+                            printf("Book not Found !\n");
+                            break;
+                        }
+                    }
+                    serchoice = 4;
+
+                    break;
+                case 3:
+                    printf("Enter the name of the author\n");
+                    scanf("31[^n]", serc);
+                    bfound = 1;
+                    found = 0;
+
+                    for (int i = 0; i < added; i++)
+                    {
+                        bfound = strcmp(serc, book[i].author);
+                        if (bfound == 0)
+                        {
+                            printf("\nBook found!\n");
+                            printf("Name: %s\n", book[i].name);
+                            printf("Author: %s\n", book[i].author);
+                            printf("Available copies: %d\n", book[i].availablecopies);
+
+                            found = 1;
+                            break;
+                        }
+                    }
+
+                    if (found == 0)
+                    {
+                        printf("Book Not Found !\n");
+                        break;
+                    }
+                    serchoice = 4;
+                    break;
+                    
+
+                case 4:
+                    printf("Returning to Main Menu\n");
+                    break;
+
+                default:
+                    printf("Enter Valid Choice\n");
                     break;
                 }
-            }
-
-            if (found == 0)
-            {
-                printf("Book not found!\n");
-            }
+            } while (serchoice != 4);
 
             break;
 
@@ -263,10 +351,6 @@ int main()
             scanf("%d", &ser);
             printf("Enter The Student id who want's to return the book\n");
             scanf("%d", &sid);
-            for (int i=0;i<issue;i++)
-            {
-
-            }
             for (int i = 0; i < issue; i++)
             {
                 if (ser == std[i].id && sid == std[i].stid)
