@@ -35,6 +35,7 @@ int main()
     int tempquantity = 0;
     int serchoice;
     char serc[32];
+    int tempstdid;
 
     struct issued std[100];
     struct book book[100];
@@ -227,7 +228,6 @@ int main()
                     }
                     serchoice = 4;
                     break;
-                    
 
                 case 4:
                     printf("Returning to Main Menu\n");
@@ -292,6 +292,7 @@ int main()
 
         case 6:
             found = 0;
+            matching = 0;
             if (issue >= 100)
             {
                 printf("Issued stection is full can not issue more books!");
@@ -302,37 +303,63 @@ int main()
 
                 printf("Enter the book id\n");
                 scanf("%d", &ser);
-                for (int i = 0; i < added; i++)
+                printf("Enter the Student Id\n");
+                scanf("%d", &tempstdid);
+
+                for (int i = 0; i < issue; i++)
                 {
-                    if (ser == book[i].id)
+                    if (tempstdid == std[i].stid)
                     {
-                        found = 1;
-
-                        if (book[i].availablecopies > 0)
+                        if (ser == std[i].id)
                         {
-
-                            printf("Enter the name of the student\n");
-                            scanf(" %31[^\n]", std[issue].stnm);
-                            printf("Enter the Student Id\n");
-                            scanf("%d", &std[issue].stid);
-                            strcpy(std[issue].name, book[i].name);
-                            std[issue].id = book[i].id;
-                            strcpy(std[issue].author, book[i].author);
-                            book[i].availablecopies--;
-
-                            issue++;
-                            printf("Book issues sucessfully !\n");
+                            matching = 1;
                             break;
                         }
-                        else
-                        {
-                            printf("Book Not Available ");
+                        else{
+                            matching=0;
+                            
                         }
                     }
                 }
-                if (found == 0)
+                if (matching == 0)
+                {
+                    for (int i = 0; i < added; i++)
+                    {
+                        if (ser == book[i].id)
+                        {
+                            found = 1;
+
+                            if (book[i].availablecopies > 0)
+                            {
+
+                                printf("Enter the name of the student\n");
+                                scanf(" %31[^\n]", std[issue].stnm);
+                                std[issue].stid = tempstdid;
+
+                                strcpy(std[issue].name, book[i].name);
+                                std[issue].id = book[i].id;
+                                strcpy(std[issue].author, book[i].author);
+                                book[i].availablecopies--;
+
+                                issue++;
+                                printf("Book issues sucessfully !\n");
+                                break;
+                            }
+                            else
+                            {
+                                printf("Book Not Available ");
+                            }
+                        }
+                    }
+                }
+
+                if (found == 0&&matching!=1)
                 {
                     printf("Book Not Found !\n");
+                }
+                if (matching == 1)
+                {
+                    printf("the book is already issued to the student\n");
                 }
 
                 break;
