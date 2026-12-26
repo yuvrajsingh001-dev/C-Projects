@@ -9,11 +9,13 @@ int computer()
 }
 int main()
 {
-    int player;
-    int comp;
+    int player,ps=0;
+    int comp,cs=0;
+    int count=0;
 
     printf("Welcome to Rock,Paper nad scissors game\n");
-    printf("Enter the choice\n");
+    do{
+        printf("Enter the choice\n");
     printf("0 for Rock\n");
     printf("1 for paper\n");
     printf("2 for scissors \n");
@@ -27,30 +29,37 @@ int main()
     else if(player == 0 && comp == 1)
     {
         printf("Computer won Computer chosen paper\n");
+        cs++;
     }
     else if(player == 0 && comp == 2)
     {
         printf("You won Computer chosen scissors\n");
+        ps++;
     }
     else if(player == 1 && comp == 0)
     {
         printf("you won Computer chosen rock\n");
+        ps++;
     }
     else if(player == 1 && comp == 1)
     {
         printf("its a draw computer chosen paper\n");
+
     }
     else if(player == 1 && comp == 2)
     {
         printf("Computer won Computer chosen scissors\n");
+        cs++;
     }
     else if(player == 2 && comp == 0)
     {
         printf("Computer won Computer chosen rock\n");
+        cs++;
     }
     else if(player == 2 && comp == 1)
     {
         printf("you won Computer chosen paper\n");
+        ps++;
     }
     else if(player == 2 && comp == 2)
     {
@@ -58,7 +67,28 @@ int main()
     }
     else{
         printf("Enter a valid input\n");
+        count--;
     }
+    count++;
+    }while(count!=3);
+
+    printf("Scores are----------\n");
+    printf("Computer:%d\n",cs);
+    printf("Player:%d\n",ps);
+
+    if(ps>cs)
+    {
+        printf("You won\n");
+    }
+
+    else if(cs>ps)
+    {
+        printf("Computer won\n");
+    }
+    else{
+        printf("Ist a Draw\n");
+    }
+    
 
     return 0;
 }
