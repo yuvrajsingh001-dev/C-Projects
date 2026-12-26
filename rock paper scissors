@@ -1,0 +1,64 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+int computer()
+{
+    srand(time(NULL)); // srand takes seed as input and defined in stdlib.h
+    // time(NULL) give time output as seconds
+    return rand() % 2;
+}
+int main()
+{
+    int player;
+    int comp;
+
+    printf("Welcome to Rock,Paper nad scissors game\n");
+    printf("Enter the choice\n");
+    printf("0 for Rock\n");
+    printf("1 for paper\n");
+    printf("2 for scissors \n");
+    scanf("%d", &player);
+    comp = computer();
+
+    if (player == 0 && comp == 0)
+    {
+        printf("its a draw computer chosen Rock\n ");
+    }
+    else if(player == 0 && comp == 1)
+    {
+        printf("Computer won Computer chosen paper\n");
+    }
+    else if(player == 0 && comp == 2)
+    {
+        printf("You won Computer chosen scissors\n");
+    }
+    else if(player == 1 && comp == 0)
+    {
+        printf("you won Computer chosen rock\n");
+    }
+    else if(player == 1 && comp == 1)
+    {
+        printf("its a draw computer chosen paper\n");
+    }
+    else if(player == 1 && comp == 2)
+    {
+        printf("Computer won Computer chosen scissors\n");
+    }
+    else if(player == 2 && comp == 0)
+    {
+        printf("Computer won Computer chosen rock\n");
+    }
+    else if(player == 2 && comp == 1)
+    {
+        printf("you won Computer chosen paper\n");
+    }
+    else if(player == 2 && comp == 2)
+    {
+        printf("its a draw computer chosen scissors\n");
+    }
+    else{
+        printf("Enter a valid input\n");
+    }
+
+    return 0;
+}
